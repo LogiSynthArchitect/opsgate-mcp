@@ -1,0 +1,108 @@
+/* Status Badge Pill - Powered by class-variance-authority + motion/react.
+ * Strictly zero raw hex literals. */
+
+.hc-sbp {
+  --hc-sbp-accent: var(--color-text-muted);
+  --hc-sbp-bg: var(--color-surface-recessed);
+  --hc-sbp-fg: var(--color-text-primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  border-radius: 999px;
+  font-family: var(--font-family-sans, Inter, system-ui, -apple-system, sans-serif);
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  letter-spacing: -0.005em;
+}
+
+.hc-sbp.is-sm {
+  min-height: 22px;
+  padding: 2px 8px;
+  font-size: 0.72rem;
+}
+
+.hc-sbp.is-md {
+  min-height: 26px;
+  padding: 4px 10px;
+  font-size: 0.78rem;
+}
+
+.hc-sbp.is-soft {
+  background: var(--hc-sbp-bg);
+  color: var(--hc-sbp-fg);
+}
+
+.hc-sbp.is-dot-only {
+  background: transparent;
+  padding-left: 0;
+  padding-right: 0;
+  color: var(--color-text-primary);
+}
+
+.hc-sbp.is-neutral {
+  --hc-sbp-accent: var(--color-text-muted);
+  --hc-sbp-bg: var(--color-surface-recessed);
+  --hc-sbp-fg: var(--color-text-primary);
+}
+
+.hc-sbp.is-success {
+  --hc-sbp-accent: var(--color-status-success);
+  --hc-sbp-bg: color-mix(in oklch, var(--color-status-success) 16%, transparent);
+  --hc-sbp-fg: var(--color-status-success);
+}
+
+.hc-sbp.is-warning {
+  --hc-sbp-accent: var(--color-status-warning);
+  --hc-sbp-bg: color-mix(in oklch, var(--color-status-warning) 18%, transparent);
+  --hc-sbp-fg: var(--color-status-warning);
+}
+
+.hc-sbp.is-danger {
+  --hc-sbp-accent: var(--color-status-danger);
+  --hc-sbp-bg: color-mix(in oklch, var(--color-status-danger) 16%, transparent);
+  --hc-sbp-fg: var(--color-status-danger);
+}
+
+.hc-sbp.is-info {
+  --hc-sbp-accent: var(--color-brand-primary);
+  --hc-sbp-bg: var(--color-brand-primary-soft);
+  --hc-sbp-fg: var(--color-brand-primary);
+}
+
+.hc-sbp-dot {
+  position: relative;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--hc-sbp-accent);
+  flex: none;
+}
+
+.hc-sbp-dot.is-pulsing::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 999px;
+  background: var(--hc-sbp-accent);
+  opacity: 0.35;
+  animation: hc-sbp-pulse var(--duration-shimmer, 1.8s) cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+
+
+.hc-sbp-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: currentColor;
+  flex: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hc-sbp-dot.is-pulsing::after {
+    animation: none;
+    opacity: 0;
+  }
+}

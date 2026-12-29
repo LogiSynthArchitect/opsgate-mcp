@@ -1,0 +1,157 @@
+/* Text Input Family - Powered by @base-ui/react (Field, PasswordField)
+ * + motion/react + lucide-react. Strictly zero raw hex literals. */
+
+.hc-tif-field {
+  --hc-tif-hairline: color-mix(in oklch, var(--color-text-muted) 26%, transparent);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  width: 100%;
+  font-family: var(--font-family-sans, Inter, system-ui, -apple-system, sans-serif);
+}
+
+.hc-tif-field.is-disabled {
+  opacity: 0.6;
+}
+
+.hc-tif-label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+
+.hc-tif-pw-root {
+  display: flex;
+  width: 100%;
+}
+
+.hc-tif-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 46px;
+  padding: 0 12px;
+  border-radius: var(--radius-md, 8px);
+  background: var(--color-surface-elevated);
+  box-shadow: inset 0 0 0 1px var(--hc-tif-hairline);
+  transition: box-shadow var(--duration-fast, 140ms) ease, background-color 140ms ease;
+}
+
+.hc-tif-group.is-multiline {
+  align-items: stretch;
+  padding: 10px 12px;
+}
+
+.hc-tif-group:focus-within {
+  box-shadow:
+    inset 0 0 0 1.5px var(--color-brand-primary),
+    0 0 0 3px color-mix(in oklch, var(--color-brand-primary) 16%, transparent);
+}
+
+.hc-tif-field.has-error .hc-tif-group {
+  box-shadow: inset 0 0 0 1.5px var(--color-status-danger);
+}
+
+.hc-tif-field.has-error .hc-tif-group:focus-within {
+  box-shadow:
+    inset 0 0 0 1.5px var(--color-status-danger),
+    0 0 0 3px color-mix(in oklch, var(--color-status-danger) 16%, transparent);
+}
+
+.hc-tif-adorn {
+  display: inline-flex;
+  align-items: center;
+  color: var(--color-text-muted);
+  flex: none;
+}
+
+.hc-tif-input,
+.hc-tif-textarea {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--color-text-primary);
+  font-family: inherit;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+.hc-tif-input {
+  min-height: 44px;
+}
+
+.hc-tif-input.is-mono {
+  font-family: var(--font-family-mono, ui-monospace, monospace);
+  font-size: 0.875rem;
+}
+
+.hc-tif-textarea {
+  resize: vertical;
+  min-height: 76px;
+}
+
+.hc-tif-input::placeholder,
+.hc-tif-textarea::placeholder {
+  color: var(--color-text-muted);
+  opacity: 0.7;
+}
+
+.hc-tif-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  flex: none;
+  transition: background-color var(--duration-fast, 140ms) ease, color 140ms ease;
+}
+
+.hc-tif-toggle:hover {
+  background: var(--color-surface-recessed);
+  color: var(--color-text-primary);
+}
+
+.hc-tif-toggle:focus-visible {
+  outline: 2px solid var(--color-brand-primary);
+  outline-offset: 2px;
+}
+
+.hc-tif-helper {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: var(--color-text-muted);
+}
+
+.hc-tif-error {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--color-status-danger);
+}
+
+@media (max-width: 520px) {
+  .hc-tif-toggle {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hc-tif-group,
+  .hc-tif-toggle {
+    transition-duration: 0.01ms !important;
+  }
+}

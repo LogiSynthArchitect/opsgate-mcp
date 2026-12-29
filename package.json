@@ -1,0 +1,46 @@
+{
+  "name": "opsgate-mcp",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Safe business operations MCP server with bundled skills, deterministic policy gate, append-only audit trail, and eval suite.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "dev": "wrangler dev",
+    "eval": "bash -c 'node_modules/.bin/esbuild src/evals/run-evals.ts --bundle --platform=node --format=esm --outfile=/tmp/opsgate-eval.mjs && node /tmp/opsgate-eval.mjs; rc=$?; rm -f /tmp/opsgate-eval.mjs; exit $rc'",
+    "test:db": "bash scripts/test-postgres-rls.sh",
+    "check:emdash": "bash -c 'if grep -rn --exclude=openui-catalog.openui \"—\" src docs README.md supabase scripts tests; then exit 1; fi; echo EM_DASH_COUNT=0'",
+    "check:secrets": "node scripts/check-secrets.mjs",
+    "check:wrangler": "bash -c 'if grep -q \"YOUR_PROJECT_REF\" wrangler.jsonc; then echo \"WRANGLER_CHECK=BLOCKED (replace YOUR_PROJECT_REF before deploy)\"; exit 1; fi; echo WRANGLER_CHECK=PASS'"
+  },
+  "dependencies": {
+    "@base-ui/react": "^1.10.0",
+    "@modelcontextprotocol/server": "2.6.0",
+    "@number-flow/react": "^0.6.2",
+    "@tanstack/react-table": "^9.3.8",
+    "class-variance-authority": "^0.7.1",
+    "jose": "6.3.1",
+    "lucide-react": "^1.96.0",
+    "motion": "^15.0.3",
+    "react": "^19.3.1",
+    "react-day-picker": "^10.0.3",
+    "react-dom": "^19.3.1",
+    "sonner": "^2.0.8",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "5.20261217.1",
+    "@modelcontextprotocol/client": "2.6.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "5.9.3",
+    "vite": "^8.4.6",
+    "vitest": "5.1.2",
+    "wrangler": "4.177.0"
+  }
+}

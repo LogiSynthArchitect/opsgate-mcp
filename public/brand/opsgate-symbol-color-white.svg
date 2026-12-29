@@ -1,0 +1,7 @@
+<svg fill="#ffffff" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title"><title>OpsGate MCP logo</title>
+  <title id="title">OpsGate MCP logo</title>
+  <g id="symbol">
+    <path fill="#ffffff" d="M 228 128 H 128 V 164 H 184 A 58 58 0 1 1 128 70 V 28 A 100 100 0 1 0 228 128 Z"/>
+    <path fill="#ffffff" d="M 156 28 H 228 V 100 H 188 V 68 H 156 Z"/>
+  </g>
+</svg>

@@ -1,0 +1,19 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Node / Web
+node_modules/
+dist/
+build/
+.next/
+
+# Cloudflare Wrangler local cache
+.wrangler/
+
+# Logs & OS
+*.log
+.DS_Store

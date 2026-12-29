@@ -1,0 +1,49 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "opsgate-mcp",
+  "main": "src/worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "vars": {
+    "SUPABASE_URL": "https://qwkhztmufgovzrwendxl.supabase.co",
+    "DEMO_TENANT_ID": "demo-tenant",
+    "ALLOWED_DASHBOARD_ORIGIN": "https://opsgate-mcp.pages.dev",
+    "ALLOWED_PREVIEW_ORIGINS": ""
+  },
+  "triggers": {
+    "crons": ["0 6 */3 * *"]
+  },
+  "ratelimits": [
+    {
+      "name": "MCP_RATE_LIMITER",
+      "namespace_id": "1001",
+      "simple": {
+        "limit": 60,
+        "period": 60
+      }
+    },
+    {
+      "name": "APPROVAL_RATE_LIMITER",
+      "namespace_id": "1002",
+      "simple": {
+        "limit": 10,
+        "period": 60
+      }
+    },
+    {
+      "name": "PUBLIC_READ_RATE_LIMITER",
+      "namespace_id": "1003",
+      "simple": {
+        "limit": 120,
+        "period": 60
+      }
+    },
+    {
+      "name": "AUTH_RATE_LIMITER",
+      "namespace_id": "1004",
+      "simple": {
+        "limit": 10,
+        "period": 60
+      }
+    }
+  ]
+}

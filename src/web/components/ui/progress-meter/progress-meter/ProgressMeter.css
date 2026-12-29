@@ -1,0 +1,181 @@
+/* Progress Meter - Powered by @base-ui/react Meter + @number-flow/react
+ * + motion/react. Strictly zero raw hex literals. */
+
+.hc-pm-card {
+  --hc-pm-hairline: color-mix(in oklch, var(--color-text-muted) 22%, transparent);
+  --hc-pm-fill: var(--color-text-primary);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  min-width: 0;
+  padding: 20px 22px;
+  border-radius: var(--radius-md, 12px);
+  background: var(--color-surface-elevated);
+  color: var(--color-text-primary);
+  box-shadow: inset 0 0 0 1px var(--hc-pm-hairline);
+  font-family: var(--font-family-sans, Inter, system-ui, -apple-system, sans-serif);
+}
+
+.hc-pm-card.is-brand {
+  --hc-pm-fill: var(--color-brand-primary);
+}
+
+.hc-pm-card.is-success {
+  --hc-pm-fill: var(--color-status-success);
+}
+
+.hc-pm-card.is-warning {
+  --hc-pm-fill: var(--color-status-warning);
+}
+
+.hc-pm-card.is-danger {
+  --hc-pm-fill: var(--color-status-danger);
+}
+
+.hc-pm-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+}
+
+.hc-pm-label-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.hc-pm-label {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--color-text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hc-pm-badge {
+  flex: none;
+}
+
+.hc-pm-ratio {
+  flex: none;
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.hc-pm-consumed {
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.hc-pm-slash,
+.hc-pm-max {
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+
+.hc-pm-track {
+  position: relative;
+  width: 100%;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--color-surface-recessed);
+  overflow: hidden;
+}
+
+.hc-pm-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--hc-pm-fill);
+  will-change: transform;
+}
+
+.hc-pm-seg-track {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+  grid-auto-flow: column;
+  gap: 4px;
+  width: 100%;
+  height: 11px;
+}
+
+.hc-pm-seg {
+  height: 100%;
+  border-radius: 3px;
+  background: var(--color-surface-recessed);
+  transform-origin: center bottom;
+}
+
+.hc-pm-seg.is-active {
+  background: var(--hc-pm-fill);
+}
+
+.hc-pm-threshold {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--color-text-primary);
+  box-shadow: 0 0 0 1.5px var(--color-surface-elevated);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.hc-pm-caption {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: var(--color-text-muted);
+}
+
+.hc-pm-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 520px) {
+  .hc-pm-card {
+    padding: 16px 18px;
+    gap: 12px;
+  }
+
+  .hc-pm-head {
+    gap: 6px 10px;
+    flex-wrap: wrap;
+  }
+
+  .hc-pm-label {
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    line-height: 1.3;
+  }
+
+  .hc-pm-label,
+  .hc-pm-ratio {
+    font-size: 0.875rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hc-pm-fill,
+  .hc-pm-seg {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,150 @@
+@import "./OpsSidebarShell.layout.css";
+
+/* Ops Sidebar Shell - Right pane, topbar, main canvas, mobile nav, reduced motion. */
+
+.hc-oss-right {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.hc-oss-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 58px;
+  padding: 0 24px;
+  border-bottom: 1px solid var(--hc-oss-line);
+  background: var(--color-surface-ground);
+}
+
+.hc-oss-page-title {
+  display: inline-block;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+
+.hc-oss-utilities {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.hc-oss-main {
+  flex: 1 1 auto;
+  padding: 24px;
+  min-width: 0;
+}
+
+.hc-oss-route-stage {
+  width: 100%;
+}
+
+.hc-oss-topbar-lead {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.hc-oss-mob-brand {
+  display: none;
+  flex: none;
+}
+
+.hc-oss-mobile-nav {
+  display: none;
+}
+
+@media (max-width: 1080px) {
+  .hc-oss {
+    grid-template-columns: 208px minmax(0, 1fr);
+  }
+
+  .hc-oss-main {
+    padding: 18px;
+  }
+}
+
+@media (max-width: 720px) {
+  .hc-oss {
+    grid-template-columns: 1fr;
+    padding-bottom: 88px;
+  }
+
+  .hc-oss-sidebar {
+    display: none;
+  }
+
+  .hc-oss-mob-brand {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .hc-oss-topbar {
+    padding: 0 16px;
+    min-height: 54px;
+  }
+
+  .hc-oss-main {
+    padding: 16px;
+  }
+
+  .hc-oss-mobile-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 40;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    padding: 6px 8px;
+    background: var(--color-surface-elevated);
+    border-top: 1px solid var(--hc-oss-line);
+  }
+
+  .hc-oss-mob-btn {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    min-height: 48px;
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--color-text-muted);
+    font-family: inherit;
+    font-size: 0.68rem;
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  .hc-oss-mob-pill {
+    position: absolute;
+    inset: 2px;
+    border-radius: 9px;
+    background: color-mix(in srgb, var(--color-brand-primary) 11%, transparent);
+    z-index: 0;
+  }
+
+  .hc-oss-mob-icon,
+  .hc-oss-mob-label {
+    position: relative;
+    z-index: 1;
+  }
+
+  .hc-oss-mob-btn.is-active {
+    color: var(--color-text-primary);
+    font-weight: 600;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hc-oss-link {
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,68 @@
+/* Iconography Set - lucide-react unified thin-stroke outline family + motion/react
+ * spring morph micro-interactions. Zero raw hex literals. */
+
+.hc-ico-wrap,
+.hc-ico-btn {
+  --hc-ico-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  color: var(--color-text-primary);
+  vertical-align: middle;
+  transition: background-color 160ms var(--hc-ico-ease),
+    color 160ms var(--hc-ico-ease);
+}
+
+.hc-ico-btn {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0 0.625rem;
+  border: 0;
+  border-radius: 10px;
+  background-color: var(--color-surface-elevated);
+  box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--color-text-muted) 22%, transparent);
+  cursor: pointer;
+}
+
+.hc-ico-btn:hover {
+  background-color: var(--color-surface-recessed);
+}
+
+.hc-ico-btn:focus-visible {
+  outline: 2px solid var(--color-brand-primary);
+  outline-offset: 2px;
+}
+
+.hc-ico-glyph {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+
+.hc-ico-svg {
+  flex: none;
+  display: block;
+}
+
+.hc-ico-tone-neutral { color: var(--color-text-primary); }
+.hc-ico-tone-muted { color: var(--color-text-muted); }
+.hc-ico-tone-brand { color: var(--color-brand-primary); }
+.hc-ico-tone-success { color: var(--color-status-success); }
+.hc-ico-tone-warning { color: var(--color-status-warning); }
+.hc-ico-tone-danger { color: var(--color-status-danger); }
+
+.hc-ico-slot {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hc-ico-wrap,
+  .hc-ico-btn {
+    transition-duration: 80ms !important;
+  }
+}

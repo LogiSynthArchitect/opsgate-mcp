@@ -1,0 +1,116 @@
+/* Filter Search Bar - Chips, clear-all action, errors, spinner. */
+
+.hc-fsb-chips-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.hc-fsb-chips {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.hc-fsb-chips:empty {
+  display: none;
+}
+
+.hc-fsb-chip {
+  display: inline-flex;
+  align-items: stretch;
+  min-height: 36px;
+  border-radius: var(--radius-md, 8px);
+  background: var(--color-surface-elevated);
+  box-shadow: inset 0 0 0 1px var(--hc-fsb-line);
+  overflow: hidden;
+  font-size: 0.8125rem;
+}
+
+.hc-fsb-chip-seg {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 10px;
+  border-right: 1px solid var(--hc-fsb-line);
+  white-space: nowrap;
+}
+
+.hc-fsb-chip-seg.is-field {
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+
+.hc-fsb-chip-seg.is-op {
+  color: var(--color-text-muted);
+}
+
+.hc-fsb-chip-seg.is-val {
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.hc-fsb-chip-x {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  border: 0;
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: background-color var(--duration-fast, 140ms) ease, color 140ms ease;
+}
+
+.hc-fsb-chip-x:hover {
+  background: var(--color-surface-recessed);
+  color: var(--color-text-primary);
+}
+
+.hc-fsb-clear-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--color-text-muted);
+  font-family: inherit;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color var(--duration-fast, 140ms) ease;
+}
+
+.hc-fsb-clear-all:hover {
+  color: var(--color-text-primary);
+}
+
+.hc-fsb-kbd {
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: var(--color-surface-recessed);
+  box-shadow: inset 0 0 0 1px var(--hc-fsb-line);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.hc-fsb-error {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--color-status-danger);
+}
+
+.hc-fsb-spin {
+  animation: hc-fsb-spin var(--duration-base, 0.8s) linear infinite;
+}
+
+

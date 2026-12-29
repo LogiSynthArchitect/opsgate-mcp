@@ -1,0 +1,60 @@
+/* Brand Logo Mark - Reusable HEADCRAFT brand symbol container (100% token-driven). */
+
+.hc-blm {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  line-height: 0;
+  user-select: none;
+}
+
+.hc-blm.is-badge {
+  background: var(--color-brand-primary);
+  color: var(--color-brand-on-primary);
+  border-radius: var(--radius-sm, 7px);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--color-brand-on-primary) 16%, transparent);
+}
+
+.hc-blm.is-sm {
+  width: 22px;
+  height: 22px;
+  padding: 3px;
+}
+
+.hc-blm.is-md {
+  width: 28px;
+  height: 28px;
+  padding: 4px;
+}
+
+.hc-blm.is-lg {
+  width: 40px;
+  height: 40px;
+  padding: 6px;
+  border-radius: var(--radius-md, 10px);
+}
+
+.hc-blm.is-bare {
+  padding: 0;
+  background: transparent;
+}
+
+.hc-blm-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.hc-blm-img-dark {
+  display: none;
+}
+
+:root[data-theme="dark"] .hc-blm.is-bare .hc-blm-img-light {
+  display: none;
+}
+
+:root[data-theme="dark"] .hc-blm.is-bare .hc-blm-img-dark {
+  display: block;
+}

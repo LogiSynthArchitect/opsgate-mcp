@@ -1,0 +1,161 @@
+/* Ops Sidebar Shell - Base layout & left rail (loaded BEFORE media overrides). */
+
+.hc-oss {
+  --hc-oss-line: color-mix(in srgb, var(--color-text-muted) 18%, transparent);
+  display: grid;
+  grid-template-columns: 244px minmax(0, 1fr);
+  min-height: 100vh;
+  background: var(--color-surface-ground);
+  color: var(--color-text-primary);
+  font-family: var(--font-family-sans, Inter, system-ui, -apple-system, sans-serif);
+}
+
+.hc-oss-skip {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  padding: 10px 14px;
+  background: var(--color-brand-primary);
+  color: var(--color-brand-on-primary);
+  z-index: 60;
+}
+
+.hc-oss-skip:focus {
+  left: 12px;
+  top: 12px;
+  border-radius: 8px;
+}
+
+.hc-oss-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 16px 14px;
+  background: var(--color-surface-recessed);
+  border-right: 1px solid var(--hc-oss-line);
+}
+
+.hc-oss-workspace {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 4px 6px 12px;
+  border-bottom: 1px solid var(--hc-oss-line);
+}
+
+.hc-oss-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: var(--color-brand-primary);
+  color: var(--color-brand-on-primary);
+  flex: none;
+}
+
+.hc-oss-ws-name {
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hc-oss-ws-badge {
+  margin-left: auto;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--color-status-warning) 18%, transparent);
+  color: var(--color-text-primary);
+  font-size: 0.68rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.hc-oss-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1 1 auto;
+}
+
+.hc-oss-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: var(--radius-md, 9px);
+  background: transparent;
+  color: var(--color-text-muted);
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: color var(--duration-base, 130ms) ease;
+}
+
+.hc-oss-link:hover {
+  color: var(--color-text-primary);
+}
+
+.hc-oss-link.is-active {
+  color: var(--color-text-primary);
+  font-weight: 600;
+}
+
+.hc-oss-hover-bg {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-md, 9px);
+  background: color-mix(in srgb, var(--color-text-primary) 5%, transparent);
+  z-index: 0;
+}
+
+.hc-oss-active-bg {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-md, 9px);
+  background: var(--color-surface-elevated);
+  box-shadow:
+    inset 0 0 0 1px var(--hc-oss-line),
+    0 1px 2px color-mix(in srgb, var(--color-text-primary) 7%, transparent);
+  z-index: 0;
+}
+
+.hc-oss-link-icon,
+.hc-oss-link-label,
+.hc-oss-link-badge {
+  position: relative;
+  z-index: 1;
+}
+
+.hc-oss-link-icon {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+}
+
+.hc-oss-link-badge {
+  margin-left: auto;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--color-brand-primary) 12%, transparent);
+  color: var(--color-text-primary);
+  font-size: 0.7rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.hc-oss-sidebar-footer {
+  padding-top: 12px;
+  border-top: 1px solid var(--hc-oss-line);
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+}

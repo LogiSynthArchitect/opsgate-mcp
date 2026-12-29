@@ -1,0 +1,216 @@
+/* Shared OpsGate Motion Tokens & Centralized Keyframes (Stage 2 FORGE-SHIELD M1/M2) */
+:root {
+  --duration-instant: 60ms;
+  --duration-micro: 80ms;
+  --duration-snappy: 120ms;
+  --duration-fast: 140ms;
+  --duration-quick: 160ms;
+  --duration-base: 180ms;
+  --duration-normal: 200ms;
+  --duration-medium: 220ms;
+  --duration-smooth: 240ms;
+  --duration-moderate: 260ms;
+  --duration-slow: 280ms;
+  --duration-deliberate: 300ms;
+  --duration-expressive: 340ms;
+  --duration-gentle: 360ms;
+  --duration-ambient: 450ms;
+  --duration-pulse: 900ms;
+  --duration-spin: 850ms;
+  --duration-shimmer: 1.4s;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@keyframes hc-fc-shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  20%, 60% {
+    transform: translateX(-5px);
+  }
+  40%, 80% {
+    transform: translateX(5px);
+  }
+}
+
+@keyframes hc-fc-note-in {
+  from {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hc-fc-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.84);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes hc-fc-pulse {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+@keyframes hc-cao-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes hc-dc-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes hc-ddm-pulse {
+  0%, 100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes hc-ddm-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes hc-fb-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes hc-fb-dot-pulse {
+  0%, 100% {
+    opacity: 0.2;
+    transform: scale(0.85);
+  }
+  45% {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+}
+
+@keyframes hc-fsb-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes hc-hhs-ring {
+  0% {
+    opacity: 0.65;
+    transform: scale(0.75);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.65);
+  }
+}
+
+@keyframes hc-hhs-sweep {
+  0% {
+    transform: translateX(-100%) scaleX(0.45);
+  }
+  50% {
+    transform: translateX(20%) scaleX(0.55);
+  }
+  100% {
+    transform: translateX(110%) scaleX(0.45);
+  }
+}
+
+@keyframes hc-hhs-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes hc-pfs-pulse {
+  0% {
+    opacity: 0.65;
+    transform: scale(0.7);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.7);
+  }
+}
+
+@keyframes hc-sbp-pulse {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.45;
+  }
+  100% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+
+@keyframes hc-mc-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes hc-mc-cell-on {
+  from {
+    opacity: 0.18;
+    transform: scale(0.82);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes hc-toast-drain {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes hc-toast-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

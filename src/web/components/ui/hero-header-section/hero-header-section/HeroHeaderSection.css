@@ -1,0 +1,183 @@
+/* Hero Header Section - Column-inspired compact operational screen header.
+ * Powered by motion/react + lucide-react. GPU-only motion. Zero raw hex. */
+
+.hc-hhs {
+  position: relative;
+  --hc-hhs-line: color-mix(in srgb, var(--color-text-muted) 22%, transparent);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  padding-bottom: 16px;
+  border-bottom: 1px solid color-mix(in srgb, var(--color-text-muted) 16%, transparent);
+  color: var(--color-text-primary);
+  font-family: var(--font-family-sans, Inter, system-ui, -apple-system, sans-serif);
+  overflow: hidden;
+}
+
+.hc-hhs-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.hc-hhs-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.hc-hhs-title {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  color: var(--color-text-primary);
+}
+
+.hc-hhs-subtitle {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  color: var(--color-text-muted);
+}
+
+.hc-hhs-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 26px;
+  padding: 0 9px;
+  border-radius: 7px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.hc-hhs-badge.is-sandbox,
+.hc-hhs-badge.is-warning {
+  background: color-mix(in srgb, var(--color-status-warning) 16%, var(--color-surface-elevated));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-status-warning) 36%, transparent);
+  color: var(--color-text-primary);
+}
+
+.hc-hhs-badge.is-live {
+  background: color-mix(in srgb, var(--color-status-success) 12%, var(--color-surface-elevated));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-status-success) 32%, transparent);
+  color: var(--color-status-success);
+}
+
+.hc-hhs-live-dot {
+  position: relative;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--color-status-success);
+}
+
+.hc-hhs-live-dot::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 999px;
+  border: 1.5px solid var(--color-status-success);
+  animation: hc-hhs-ring var(--duration-shimmer, 1.8s) cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+
+
+.hc-hhs-badge.is-neutral {
+  background: var(--color-surface-recessed);
+  color: var(--color-text-muted);
+}
+
+.hc-hhs-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.hc-hhs-icon-wrap {
+  display: inline-flex;
+  align-items: center;
+}
+
+.hc-hhs-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: var(--radius-md, 9px);
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: box-shadow var(--duration-fast, 140ms) ease, opacity 130ms ease;
+}
+
+.hc-hhs-btn.is-secondary {
+  background: var(--color-surface-elevated);
+  color: var(--color-text-primary);
+  box-shadow: inset 0 0 0 1px var(--hc-hhs-line);
+}
+
+.hc-hhs-btn.is-secondary:hover:not(:disabled) {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-text-muted) 42%, transparent);
+}
+
+.hc-hhs-btn.is-primary {
+  background: var(--color-brand-primary);
+  color: var(--color-brand-on-primary);
+}
+
+.hc-hhs-sweep {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--color-brand-primary);
+  transform-origin: left center;
+  animation: hc-hhs-sweep var(--duration-base, 1.1s) cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+
+
+.hc-hhs-spin {
+  animation: hc-hhs-spin var(--duration-base, 0.8s) linear infinite;
+}
+
+
+
+@media (max-width: 640px) {
+  .hc-hhs {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hc-hhs-actions {
+    width: 100%;
+  }
+
+  .hc-hhs-btn {
+    min-height: 44px;
+    flex: 1 1 auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hc-hhs-live-dot::after,
+  .hc-hhs-sweep,
+  .hc-hhs-spin {
+    animation-duration: 0.01ms !important;
+  }
+}

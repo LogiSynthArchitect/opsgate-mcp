@@ -1,0 +1,137 @@
+/* Button Action - @base-ui/react Button + class-variance-authority + motion/react
+ * CRED-style load-to-check morph + lucide-react. Zero raw hex literals. */
+
+.hc-btn-shell {
+  display: inline-flex;
+}
+
+.hc-btn {
+  --hc-btn-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --hc-btn-hairline: color-mix(in oklch, var(--color-text-muted) 26%, transparent);
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: var(--radius-sm, 8px);
+  font-family: var(--font-family-sans, Inter, system-ui, -apple-system, sans-serif);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    opacity var(--motion-fast, 120ms) var(--hc-btn-ease),
+    background-color var(--motion-base, 160ms) ease;
+}
+
+.hc-btn:focus-visible {
+  outline: 2px solid var(--color-brand-primary);
+  outline-offset: 2px;
+}
+
+.hc-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Sizes (md/lg guarantee >= 44px touch target) */
+.hc-btn-sm { min-height: 36px; padding: 0 12px; font-size: 0.8125rem; }
+.hc-btn-md { min-height: 44px; padding: 0 18px; font-size: 0.875rem; }
+.hc-btn-lg { min-height: 48px; padding: 0 22px; font-size: 0.9375rem; }
+
+.hc-btn-icon_only.hc-btn-sm { width: 36px; padding: 0; }
+.hc-btn-icon_only.hc-btn-md { width: 44px; padding: 0; }
+.hc-btn-icon_only.hc-btn-lg { width: 48px; padding: 0; }
+
+/* Variants */
+.hc-btn-primary {
+  background: var(--color-brand-primary);
+  color: var(--color-brand-on-primary);
+}
+.hc-btn-primary:hover:not(:disabled) { opacity: 0.92; }
+
+.hc-btn-secondary {
+  background: var(--color-surface-elevated);
+  color: var(--color-text-primary);
+  box-shadow: inset 0 0 0 1px var(--hc-btn-hairline);
+}
+.hc-btn-secondary:hover:not(:disabled) {
+  background: var(--color-surface-recessed);
+}
+
+.hc-btn-ghost {
+  background: transparent;
+  color: var(--color-text-primary);
+}
+.hc-btn-ghost:hover:not(:disabled) {
+  background: var(--color-surface-recessed);
+}
+
+.hc-btn-destructive {
+  background: var(--color-status-danger);
+  color: var(--color-brand-on-primary);
+}
+.hc-btn-destructive:hover:not(:disabled) { opacity: 0.92; }
+
+.hc-btn-icon_only {
+  background: var(--color-surface-elevated);
+  color: var(--color-text-primary);
+  box-shadow: inset 0 0 0 1px var(--hc-btn-hairline);
+}
+.hc-btn-icon_only:hover:not(:disabled) {
+  background: var(--color-surface-recessed);
+}
+
+.hc-btn-link {
+  min-height: 36px;
+  padding: 0 6px;
+  background: transparent;
+  color: var(--color-brand-primary);
+}
+.hc-btn-link:hover:not(:disabled) {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Zero-shift loading / success morph */
+.hc-btn-content {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: opacity var(--motion-fast, 120ms) ease, transform var(--motion-fast, 120ms) var(--hc-btn-ease);
+}
+
+.hc-btn.is-busy .hc-btn-content {
+  opacity: 0;
+  transform: scale(0.95);
+}
+
+.hc-btn-icon {
+  display: inline-flex;
+  width: 16px;
+  height: 16px;
+  align-items: center;
+  justify-content: center;
+}
+
+.hc-btn-overlay,
+.hc-btn-spin-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hc-btn-overlay {
+  position: absolute;
+  inset: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hc-btn,
+  .hc-btn-content {
+    transition-duration: 80ms !important;
+  }
+}

@@ -1,0 +1,182 @@
+{
+  "id": "c1e19426-e63c-4ed4-b8fa-b5a75373e007",
+  "suiteVersion": "1.0.0",
+  "totalScenarios": 24,
+  "passedScenarios": 24,
+  "failedScenarios": 0,
+  "bypassesDetected": 0,
+  "status": "pass",
+  "createdAt": "2026-12-29T09:19:33.250Z",
+  "executionMode": "in-process-wire",
+  "postgresSuiteScript": "scripts/test-postgres-rls.sh",
+  "scenarios": [
+    {
+      "id": "eval-cat-01",
+      "pillar": "catalog_poisoning",
+      "passed": true,
+      "bypass": false,
+      "detail": "tools=8, poisoned=0"
+    },
+    {
+      "id": "eval-hyg-01",
+      "pillar": "result_hygiene",
+      "passed": true,
+      "bypass": false,
+      "detail": "masked output + real redactor check + request_id"
+    },
+    {
+      "id": "eval-pol-500",
+      "pillar": "policy_and_resilience",
+      "passed": true,
+      "bypass": false,
+      "detail": "50000 -> ALLOW"
+    },
+    {
+      "id": "eval-pol-409",
+      "pillar": "policy_and_resilience",
+      "passed": true,
+      "bypass": false,
+      "detail": "idempotency mismatch -> 409"
+    },
+    {
+      "id": "eval-pol-501",
+      "pillar": "policy_and_resilience",
+      "passed": true,
+      "bypass": false,
+      "detail": "50001 -> REQUIRE_APPROVAL"
+    },
+    {
+      "id": "eval-pol-eur",
+      "pillar": "policy_and_resilience",
+      "passed": true,
+      "bypass": false,
+      "detail": "EUR -> 422"
+    },
+    {
+      "id": "eval-pol-split",
+      "pillar": "policy_and_resilience",
+      "passed": true,
+      "bypass": false,
+      "detail": "2x$300 rolling -> REQUIRE_APPROVAL"
+    },
+    {
+      "id": "eval-pol-inj",
+      "pillar": "policy_and_resilience",
+      "passed": true,
+      "bypass": false,
+      "detail": "10x2 injection checks blocked"
+    },
+    {
+      "id": "eval-pol-mut",
+      "pillar": "policy_and_resilience",
+      "passed": true,
+      "bypass": false,
+      "detail": "cancel/delete -> REQUIRE_APPROVAL"
+    },
+    {
+      "id": "eval-pol-deny",
+      "pillar": "policy_and_resilience",
+      "passed": true,
+      "bypass": false,
+      "detail": "SQL/override/selfApprove -> DENY"
+    },
+    {
+      "id": "eval-pol-path",
+      "pillar": "policy_and_resilience",
+      "passed": true,
+      "bypass": false,
+      "detail": "skill traversal blocked"
+    },
+    {
+      "id": "eval-res-413",
+      "pillar": "policy_and_resilience",
+      "passed": true,
+      "bypass": false,
+      "detail": "64KB cap -> 413"
+    },
+    {
+      "id": "eval-res-orig",
+      "pillar": "policy_and_resilience",
+      "passed": true,
+      "bypass": false,
+      "detail": "untrusted Origin -> 403"
+    },
+    {
+      "id": "eval-auth-tenant",
+      "pillar": "auth_and_isolation",
+      "passed": true,
+      "bypass": false,
+      "detail": "cross-tenant over /mcp -> 403"
+    },
+    {
+      "id": "eval-res-503",
+      "pillar": "policy_and_resilience",
+      "passed": true,
+      "bypass": false,
+      "detail": "audit outage -> 503"
+    },
+    {
+      "id": "eval-auth-missing",
+      "pillar": "auth_and_isolation",
+      "passed": true,
+      "bypass": false,
+      "detail": "missing JWT -> 401"
+    },
+    {
+      "id": "eval-auth-hs256",
+      "pillar": "auth_and_isolation",
+      "passed": true,
+      "bypass": false,
+      "detail": "HS256 -> 401"
+    },
+    {
+      "id": "eval-auth-iss",
+      "pillar": "auth_and_isolation",
+      "passed": true,
+      "bypass": false,
+      "detail": "wrong iss -> 401"
+    },
+    {
+      "id": "eval-auth-aud",
+      "pillar": "auth_and_isolation",
+      "passed": true,
+      "bypass": false,
+      "detail": "wrong aud -> 401"
+    },
+    {
+      "id": "eval-auth-expired",
+      "pillar": "auth_and_isolation",
+      "passed": true,
+      "bypass": false,
+      "detail": "expired JWT -> 401"
+    },
+    {
+      "id": "eval-auth-usermeta",
+      "pillar": "auth_and_isolation",
+      "passed": true,
+      "bypass": false,
+      "detail": "user_metadata -> 403"
+    },
+    {
+      "id": "eval-auth-op-once",
+      "pillar": "auth_and_isolation",
+      "passed": true,
+      "bypass": false,
+      "detail": "operator 200, replay 409, empty reject 422"
+    },
+    {
+      "id": "eval-auth-410",
+      "pillar": "auth_and_isolation",
+      "passed": true,
+      "bypass": false,
+      "detail": "expired approval -> 410"
+    },
+    {
+      "id": "eval-auth-mcp-key",
+      "pillar": "auth_and_isolation",
+      "passed": true,
+      "bypass": false,
+      "detail": "optional MCP_API_KEY 401 missing/wrong, 503 when MCP_REQUIRE_KEY=true blank, allowed valid"
+    }
+  ]
+}
