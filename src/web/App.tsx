@@ -73,7 +73,7 @@ export function App() {
       id: "S-eval-scorecard",
       label: "Eval Scorecard",
       icon: <ClipboardCheck size={17} aria-hidden="true" />,
-      badge: "23/23",
+      badge: "24/24",
     },
   ];
 
@@ -188,7 +188,7 @@ export function App() {
           <PageFooterSection
             productName="OpsGate MCP"
             postureNote="Fail-closed policy gate, append-only audit trail, and MIT open-source MCP server."
-            statusLabel="23/23 evals passing (0 bypasses)"
+            statusLabel="24/24 evals passing (0 bypasses)"
             links={[
               {
                 label: "Request Custom Setup",

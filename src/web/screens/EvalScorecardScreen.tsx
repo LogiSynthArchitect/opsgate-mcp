@@ -5,9 +5,9 @@ import {
   FeedbackStatePanel,
   HeroHeaderSection,
   InlineBannerNotice,
-  ProgressMeter,
+  SecurityPostureScorecard,
   StatusBadgePill,
-  StatusMetricCard,
+  type ScorecardPillarSummary,
 } from "../components/ui";
 import { formatShortTimestamp, getSetupUrl } from "../data/config";
 import { LATEST_EVAL_SNAPSHOT, opsGatePort } from "../data/demo-port";
@@ -76,11 +76,23 @@ export function EvalScorecardScreen() {
     });
   }, []);
 
+  const pillarSummaries: ScorecardPillarSummary[] = useMemo(() => {
+    const groups = new Map<string, { passed: number; total: number }>();
+    for (const sc of LATEST_EVAL_SNAPSHOT.scenarios) {
+      const cur = groups.get(sc.pillar) ?? { passed: 0, total: 0 };
+      cur.total += 1;
+      if (sc.passed) cur.passed += 1;
+      groups.set(sc.pillar, cur);
+    }
+    return Array.from(groups.entries()).map(([id, counts]) => ({
+      id,
+      label: PILLAR_LABELS[id] ?? id,
+      passed: counts.passed,
+      total: counts.total,
+    }));
+  }, []);
+
   const latest = view?.latest;
-  const passPct =
-    latest && latest.totalScenarios > 0
-      ? Math.round((latest.passedScenarios / latest.totalScenarios) * 100)
-      : 0;
 
   return (
     <div className="og-page">
@@ -106,51 +118,17 @@ export function EvalScorecardScreen() {
         <FeedbackStatePanel state="empty" title="No persisted eval runs" description="Run the CLI evaluation suite to publish a scorecard." />
       ) : (
         <>
-          <div className="og-metrics-grid">
-            <StatusMetricCard
-              label="Total Scenarios"
-              value={String(latest.totalScenarios)}
-              numericValue={latest.totalScenarios}
-              caption={`Suite v${latest.suiteVersion}`}
-              progress={100}
-              accent="brand"
-            />
-            <StatusMetricCard
-              label="Passed"
-              value={String(latest.passedScenarios)}
-              numericValue={latest.passedScenarios}
-              caption="Policy & auth verified"
-              delta={`${passPct}%`}
-              deltaTone="positive"
-              progress={passPct}
-              accent="success"
-            />
-            <StatusMetricCard
-              label="Failed"
-              value={String(latest.failedScenarios)}
-              numericValue={latest.failedScenarios}
-              caption="Failures in latest run"
-              progress={latest.failedScenarios === 0 ? 0 : 100}
-              accent={latest.failedScenarios === 0 ? "success" : "danger"}
-            />
-            <StatusMetricCard
-              label="Bypasses"
-              value={String(latest.bypassesDetected)}
-              numericValue={latest.bypassesDetected}
-              caption="Unintended writes blocked"
-              progress={latest.bypassesDetected === 0 ? 0 : 100}
-              accent={latest.bypassesDetected === 0 ? "success" : "danger"}
-            />
-          </div>
-
-          <ProgressMeter
-            label="Deterministic eval pass rate"
-            value={latest.passedScenarios}
-            max={latest.totalScenarios}
-            variant="linear"
-            tone={passPct === 100 ? "success" : "warning"}
-            caption={`Run ${latest.id} · Recorded ${formatShortTimestamp(latest.createdAt)}`}
-            statusBadge={<StatusBadgePill label={latest.status.toUpperCase()} tone={latest.status === "pass" ? "success" : "danger"} size="sm" />}
+          <SecurityPostureScorecard
+            suiteVersion={latest.suiteVersion}
+            runId={latest.id}
+            recordedAt={formatShortTimestamp(latest.createdAt)}
+            status={latest.status}
+            totalScenarios={latest.totalScenarios}
+            passedScenarios={latest.passedScenarios}
+            failedScenarios={latest.failedScenarios}
+            bypassesDetected={latest.bypassesDetected}
+            scenarios={LATEST_EVAL_SNAPSHOT.scenarios}
+            pillars={pillarSummaries}
           />
 
           <section className="og-section-stack" aria-label="Scenario breakdown by pillar">
