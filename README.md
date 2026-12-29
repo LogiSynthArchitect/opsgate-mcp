@@ -1,10 +1,22 @@
 # OpsGate MCP
 
+[![CI](https://github.com/LogiSynthArchitect/opsgate-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/LogiSynthArchitect/opsgate-mcp/actions/workflows/ci.yml)
+
 A safe operations layer for connecting AI assistants to service-business workflows (customers, bookings, invoices, and refunds), built with TypeScript, Cloudflare Workers, Supabase PostgreSQL, and a React dashboard.
 
 - **Live Demo:** [https://opsgate-mcp.pages.dev](https://opsgate-mcp.pages.dev)
 - **License:** MIT (`LICENSE`)
 - **Demo Scope:** Uses synthetic `demo-tenant` data only. No real customer records, no live payment processing, and no private credentials.
+
+## Live Dashboard Preview
+
+![OpsGate Approvals Queue](docs/assets/screenshots/approvals-dashboard.png)
+
+*Approvals queue showing paused high-risk actions (refunds, large invoices, booking cancellations, and customer deletes) waiting for human sign-off.*
+
+![OpsGate Eval Scorecard](docs/assets/screenshots/eval-scorecard.png)
+
+*Deterministic security eval scorecard verifying policy enforcement, redaction, and zero bypasses (public demo shows the seeded 23-scenario baseline; the current suite in this repo runs 24 scenarios).*
 
 ## Why This Exists
 
