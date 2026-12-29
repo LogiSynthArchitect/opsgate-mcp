@@ -13,7 +13,6 @@ import {
   DetailDrawerSection, FeedbackStatePanel, FilterSearchBar, HeroHeaderSection,
   InlineBannerNotice, StatusBadgePill, showToast, type RowStatusTone, type TableColumn,
 } from "../components/ui";
-import { LocalSandboxCard } from "../components/approvals/LocalSandboxCard";
 import { formatShortTimestamp, formatUsdCents, getSetupUrl } from "../data/config";
 import { opsGatePort } from "../data/demo-port";
 
@@ -106,32 +105,31 @@ export function ApprovalsScreen({ session, onOpenAuth }: { session: OperatorSess
 
   return (
     <div className="og-page">
-      <HeroHeaderSection
-        title="Approvals"
-        subtitle="Review paused high-risk requests or preview fail-closed rules locally."
-        loading={loadState === "loading"}
-        onRefresh={() => void loadQueue()}
-        primaryAction={
-          session.canMutateApprovals ? (
-            <a href={getSetupUrl("S-approvals")} target="_blank" rel="noopener noreferrer" className="og-link-btn">
-              Request Custom Setup
-            </a>
-          ) : (
-            <ButtonAction variant="primary" size="sm" label="Operator Sign In" onClick={onOpenAuth} />
-          )
-        }
-      />
+      <div className="og-sticky-header">
+        <HeroHeaderSection
+          title="Approvals"
+          subtitle="Review paused high-risk requests waiting for authorized human sign-off."
+          loading={loadState === "loading"}
+          onRefresh={() => void loadQueue()}
+          primaryAction={
+            session.canMutateApprovals ? (
+              <a href={getSetupUrl("S-approvals")} target="_blank" rel="noopener noreferrer" className="og-link-btn">
+                Request Custom Setup
+              </a>
+            ) : (
+              <ButtonAction variant="primary" size="sm" label="Operator Sign In" onClick={onOpenAuth} />
+            )
+          }
+        />
 
-      <InlineBannerNotice
-        visible={!session.canMutateApprovals && session.mode === "session_expired"}
-        tone="warning"
-        title="Operator session expired"
-        message="Sign back in to unlock real Approve and Reject actions."
-        actionLabel="Operator Sign In"
-        onAction={onOpenAuth}
-      />
-
-      <section className="og-queue-stack" aria-label="Real approvals queue">
+        <InlineBannerNotice
+          visible={!session.canMutateApprovals && session.mode === "session_expired"}
+          tone="warning"
+          title="Operator session expired"
+          message="Sign back in to unlock real Approve and Reject actions."
+          actionLabel="Operator Sign In"
+          onAction={onOpenAuth}
+        />
 
         <FilterSearchBar
           query={query}
@@ -149,7 +147,9 @@ export function ApprovalsScreen({ session, onOpenAuth }: { session: OperatorSess
           onChange={(next) => { setQuery(next.query); setStatusFilter(next.activeFilter); }}
           onClear={() => { setQuery(""); setStatusFilter("all"); }}
         />
+      </div>
 
+      <section className="og-queue-stack" aria-label="Real approvals queue">
         {loadState === "loading" ? (
           <FeedbackStatePanel state="loading" title="Loading approvals queue" description="Checking current requests..." />
         ) : loadState === "error" || loadState === "offline" ? (
@@ -160,8 +160,6 @@ export function ApprovalsScreen({ session, onOpenAuth }: { session: OperatorSess
           <DataTableList title="Approval requests" columns={columns} rows={rows} onRowSelect={(r) => setSelected(r)} />
         )}
       </section>
-
-      <LocalSandboxCard />
 
       <DetailDrawerModal
         open={Boolean(selected)}

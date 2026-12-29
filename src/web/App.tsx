@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { MotionConfig } from "motion/react";
-import { Activity, Moon, ShieldCheck, ClipboardCheck, Sun } from "lucide-react";
+import { Activity, ClipboardCheck, FlaskConical, Moon, ShieldCheck, Sun } from "lucide-react";
 import {
   getOperatorSessionState,
   type OperatorSessionState,
@@ -8,11 +8,13 @@ import {
 import {
   BrandLogoMark,
   ButtonAction,
+  HeroHeaderSection,
   OpsGateToaster,
   OpsSidebarShell,
   PageFooterSection,
   StatusBadgePill,
 } from "./components/ui";
+import { LocalSandboxCard } from "./components/approvals/LocalSandboxCard";
 import { getSetupUrl, SCREEN_META, type ScreenId } from "./data/config";
 import { IS_LIVE_BACKEND, opsGatePort } from "./data/demo-port";
 import { ApprovalsScreen } from "./screens/ApprovalsScreen";
@@ -31,6 +33,7 @@ const INITIAL_SESSION: OperatorSessionState = {
 
 export function App() {
   const [screen, setScreen] = useState<ScreenId>("S-approvals");
+  const [approvalsView, setApprovalsView] = useState<"queue" | "sandbox">("queue");
   const [theme, setTheme] = useState<"light" | "dark">("light");
   const [session, setSession] = useState<OperatorSessionState>(INITIAL_SESSION);
 
@@ -56,6 +59,12 @@ export function App() {
       badge: IS_LIVE_BACKEND ? "Live" : undefined,
     },
     {
+      id: "S-policy-sandbox",
+      label: "Policy Sandbox",
+      icon: <FlaskConical size={17} aria-hidden="true" />,
+      badge: "Try",
+    },
+    {
       id: "S-audit-timeline",
       label: "Audit Timeline",
       icon: <Activity size={17} aria-hidden="true" />,
@@ -69,6 +78,12 @@ export function App() {
   ];
 
   function handleNavigate(nextId: string) {
+    if (nextId === "S-policy-sandbox") {
+      setScreen("S-approvals");
+      setApprovalsView("sandbox");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
     if (
       nextId === "S-approvals" ||
       nextId === "S-audit-timeline" ||
@@ -76,9 +91,22 @@ export function App() {
       nextId === "S-operator-auth"
     ) {
       setScreen(nextId);
+      if (nextId === "S-approvals") setApprovalsView("queue");
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
   }
+
+  const activeNavId =
+    screen === "S-operator-auth"
+      ? ""
+      : screen === "S-approvals" && approvalsView === "sandbox"
+        ? "S-policy-sandbox"
+        : screen;
+
+  const activePageTitle =
+    screen === "S-approvals" && approvalsView === "sandbox"
+      ? "Policy Sandbox"
+      : SCREEN_META[screen].title;
 
   return (
     <MotionConfig reducedMotion="user">
@@ -88,8 +116,8 @@ export function App() {
         workspaceLogo={<BrandLogoMark variant="badge" size="md" decorative />}
         workspaceBadge={IS_LIVE_BACKEND ? "Live" : "Sandbox"}
         items={navItems}
-        activeId={screen === "S-operator-auth" ? "" : screen}
-        pageTitle={SCREEN_META[screen].title}
+        activeId={activeNavId}
+        pageTitle={activePageTitle}
         onNavigate={handleNavigate}
         utilityActions={
           <div className="og-actions-row">
@@ -125,8 +153,29 @@ export function App() {
       >
         <div className={screen === "S-operator-auth" ? "og-shell-col is-auth" : "og-shell-col"}>
           <div className="og-shell-body">
-            {screen === "S-approvals" ? (
-              <ApprovalsScreen session={session} onOpenAuth={() => handleNavigate("S-operator-auth")} />
+            {screen === "S-approvals" && approvalsView === "sandbox" ? (
+              <div className="og-page">
+                <HeroHeaderSection
+                  title="Policy Sandbox"
+                  subtitle="Test the exact fail-closed policy rules locally with zero database or network writes."
+                  primaryAction={
+                    <a
+                      href={getSetupUrl("S-approvals")}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="og-outline-link"
+                    >
+                      Request Custom Setup
+                    </a>
+                  }
+                />
+                <LocalSandboxCard />
+              </div>
+            ) : screen === "S-approvals" ? (
+              <ApprovalsScreen
+                session={session}
+                onOpenAuth={() => handleNavigate("S-operator-auth")}
+              />
             ) : screen === "S-audit-timeline" ? (
               <AuditTimelineScreen />
             ) : screen === "S-eval-scorecard" ? (

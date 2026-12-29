@@ -120,37 +120,39 @@ export function AuditTimelineScreen() {
 
   return (
     <div className="og-page">
-      <HeroHeaderSection
-        title="Audit Timeline"
-        subtitle="Chronological, append-only record of every evaluated tool call, policy check, and operator decision."
-        badgeLabel={IS_LIVE_BACKEND ? "Append-Only Live" : "Append-Only Sample"}
-        badgeTone="neutral"
-        loading={loadState === "loading"}
-        onRefresh={() => void loadAudit()}
-        primaryAction={
-          <a href={getSetupUrl("S-audit-timeline")} target="_blank" rel="noopener noreferrer" className="og-outline-link">
-            Request Custom Setup
-          </a>
-        }
-      />
+      <div className="og-sticky-header">
+        <HeroHeaderSection
+          title="Audit Timeline"
+          subtitle="Chronological, append-only record of every evaluated tool call, policy check, and operator decision."
+          badgeLabel={IS_LIVE_BACKEND ? "Append-Only Live" : "Append-Only Sample"}
+          badgeTone="neutral"
+          loading={loadState === "loading"}
+          onRefresh={() => void loadAudit()}
+          primaryAction={
+            <a href={getSetupUrl("S-audit-timeline")} target="_blank" rel="noopener noreferrer" className="og-outline-link">
+              Request Custom Setup
+            </a>
+          }
+        />
 
-      <FilterSearchBar
-        query={query}
-        activeFilter={decisionFilter}
-        variant="tabs"
-        placeholder="Search tool, request ID, or event..."
-        loading={loadState === "loading"}
-        filterOptions={[
-          { value: "all", label: "All", count: counts.all },
-          { value: "ALLOW", label: "Allowed", count: counts.ALLOW },
-          { value: "REQUIRE_APPROVAL", label: "Needs Approval", count: counts.REQUIRE_APPROVAL },
-          { value: "DENY", label: "Denied", count: counts.DENY },
-          { value: "APPROVED", label: "Approved", count: counts.APPROVED },
-          { value: "REJECTED", label: "Rejected", count: counts.REJECTED },
-        ]}
-        onChange={(next) => { setQuery(next.query); setDecisionFilter(next.activeFilter); }}
-        onClear={() => { setQuery(""); setDecisionFilter("all"); }}
-      />
+        <FilterSearchBar
+          query={query}
+          activeFilter={decisionFilter}
+          variant="tabs"
+          placeholder="Search tool, request ID, or event..."
+          loading={loadState === "loading"}
+          filterOptions={[
+            { value: "all", label: "All", count: counts.all },
+            { value: "ALLOW", label: "Allowed", count: counts.ALLOW },
+            { value: "REQUIRE_APPROVAL", label: "Needs Approval", count: counts.REQUIRE_APPROVAL },
+            { value: "DENY", label: "Denied", count: counts.DENY },
+            { value: "APPROVED", label: "Approved", count: counts.APPROVED },
+            { value: "REJECTED", label: "Rejected", count: counts.REJECTED },
+          ]}
+          onChange={(next) => { setQuery(next.query); setDecisionFilter(next.activeFilter); }}
+          onClear={() => { setQuery(""); setDecisionFilter("all"); }}
+        />
+      </div>
 
       {loadState === "loading" ? (
         <FeedbackStatePanel state="loading" title="Loading audit entries" description="Reading chronological timeline..." />
