@@ -1,7 +1,5 @@
 # OpsGate MCP
 
-[![CI](https://github.com/LogiSynthArchitect/opsgate-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/LogiSynthArchitect/opsgate-mcp/actions/workflows/ci.yml)
-
 A safe operations layer for connecting AI assistants to service-business workflows (customers, bookings, invoices, and refunds), built with TypeScript, Cloudflare Workers, Supabase PostgreSQL, and a React dashboard.
 
 - **Live Demo:** [https://opsgate-mcp.pages.dev](https://opsgate-mcp.pages.dev)
